@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta content="width=device-width,initial-scale=1" name="viewport">
+  <title>
+   NyayaAI | Legal workspace
+  </title>
+  <link href="/static/styles.css" rel="stylesheet">
+ </head>
+ <body>
+  <header>
+   <strong>
+    ⚖ NyayaAI / Legal intelligence
+   </strong>
+   <span>
+    India &middot; Case workspace
+   </span>
+  </header>
+  <main>
+   <aside>
+    <h2>
+     Workspace
+    </h2>
+    <div id="auth">
+     <input aria-label="Email" id="email" placeholder="Email" type="email">
+     <input aria-label="Password (12+ characters)" id="password" placeholder="Password (12+ characters)" type="password">
+     <button id="action-1">
+      Create account
+     </button>
+     <button id="action-2">
+      Sign in
+     </button>
+    </div>
+    <button id="action-3">
+     Sign out
+    </button>
+    <h3>
+     Saved cases
+    </h3>
+    <div id="cases">
+    </div>
+    <h3>
+     Official resources
+    </h3>
+    <p>
+     <a href="https://www.indiacode.nic.in/">
+      India Code
+     </a>
+    </p>
+    <p>
+     <a href="https://legislative.gov.in/">
+      Constitution
+     </a>
+    </p>
+    <p>
+     <a href="https://nalsa.gov.in/">
+      Legal aid
+     </a>
+    </p>
+    <p>
+     <a href="https://cybercrime.gov.in/">
+      Cybercrime portal
+     </a>
+    </p>
+   </aside>
+   <section>
+    <h1>
+     Understand your legal situation
+    </h1>
+    <p>
+     Source-grounded information and evidence preparation. Not legal advice.
+    </p>
+    <p id="status" role="status">
+    </p>
+    <label for="title">
+     Case title
+    </label>
+    <input id="title" maxlength="120">
+    <label for="state">
+     State / jurisdiction
+    </label>
+    <input id="state">
+    <label for="date">
+     Incident date
+    </label>
+    <input id="date" type="date">
+    <label for="problem">
+     Describe your problem
+    </label>
+    <textarea id="problem"></textarea>
+    <label for="file">
+     FIR image or PDF
+    </label>
+    <input accept="image/png,image/jpeg,application/pdf" id="file" type="file">
+    <label>
+     <input id="consent" style="width:auto" type="checkbox">
+     I redacted identifiers and consent to AI provider processing.
+    </label>
+    <button id="action-4">
+     Extract document
+    </button>
+    <label for="review">
+     Review and correct extracted text before analysis
+    </label>
+    <textarea id="review"></textarea>
+    <button id="action-5">
+     Analyze case and evidence
+    </button>
+    <div id="result">
+    </div>
+   </section>
+  </main>
+  <script defer="True" src="/static/app.js">
+  </script>
+ </body>
+</html>
