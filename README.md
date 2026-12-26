@@ -9,8 +9,8 @@ NyayaAI is a local-first legal research assistant designed to help users underst
 > **Project status:** End-to-end prototype. Registration, login, case retrieval and report generation have been demonstrated. Legal retrieval quality and citation support require further validation. Not a substitute for a qualified lawyer.
 
 ## Architecture & workflow
+<img width="1934" height="1590" alt="workflow" src="https://github.com/user-attachments/assets/715e72f3-2856-4ed2-8945-d71cb221390b" />
 
-![NyayaAI architecture and RAG workflow](docs/workflow.png)
 
 The offline ingestion pipeline extracts legal text, splits it into chunks, generates embeddings and stores a local vector index. At runtime, FastAPI authenticates the user, retrieves passages relevant to the case, sends them to Qwen through Ollama and returns a structured report. SQLite stores accounts, sessions and cases.
 
