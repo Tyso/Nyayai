@@ -9,7 +9,82 @@ NyayaAI is a local-first legal research assistant designed to help users underst
 > **Project status:** End-to-end prototype. Registration, login, case retrieval and report generation have been demonstrated. Legal retrieval quality and citation support require further validation. Not a substitute for a qualified lawyer.
 
 ## Architecture & workflow
-<img width="1934" height="1590" alt="workflow" src="https://github.com/user-attachments/assets/715e72f3-2856-4ed2-8945-d71cb221390b" />
+
+
+
+NyayaAI uses a modular Retrieval-Augmented Generation (RAG)
+architecture to analyze legal problems using official legal
+documents and locally hosted language models.
+
+```mermaid
+flowchart TD
+    subgraph A["01 · Offline Knowledge Ingestion"]
+        A1["Official Legal PDFs"]
+        A2["Extract, Preprocess & Chunk"]
+        A3["MiniLM Embeddings"]
+        A1 --> A2 --> A3
+    end
+
+    subgraph B["02 · Online Case Analysis"]
+        B1["User Legal Problem"]
+        B2["FastAPI · Session Validation"]
+        B3["Query Construction"]
+        B1 --> B2 --> B3
+    end
+
+    A3 --> C[("Local JSON Vector Index")]
+    C --> D["Semantic Retrieval"]
+    B3 --> D
+
+    subgraph E["03 · RAG Generation & Validation"]
+        D --> E1["Ollama · Qwen 2.5 3B"]
+        E1 --> E2["Citation ID Checks"]
+        E2 --> E3["Evidence Formatting"]
+    end
+
+    E3 --> F["Legal Report · Sources · Limitations"]
+    F --> G[("SQLite · Saved Cases & Sessions")]
+    B2 -.-> G
+
+    D -.- H["Planned Enhancements<br/>Hybrid Search · Reranking<br/>FIR OCR · Citation Support Checks"]
+
+    classDef input fill:#1e3a5f,stroke:#60a5fa,color:#ffffff
+    classDef storage fill:#115e59,stroke:#2dd4bf,color:#ffffff
+    classDef process fill:#312e81,stroke:#818cf8,color:#ffffff
+    classDef output fill:#14532d,stroke:#4ade80,color:#ffffff
+    classDef planned fill:#374151,stroke:#9ca3af,color:#ffffff,stroke-dasharray:5 5
+
+    class A1,A2,A3,B1,B2,B3 input
+    class C,G storage
+    class D,E1,E2,E3 process
+    class F output
+    class H planned
+```
+
+### ⚙️ Workflow Explanation
+
+| Stage | Component | Responsibility |
+|---|---|---|
+| 01 | Knowledge Ingestion | Extract and preprocess official legal documents. |
+| 02 | Embedding Generation | Convert text chunks into MiniLM vector embeddings. |
+| 03 | Vector Index | Store document embeddings locally in JSON format. |
+| 04 | API Processing | Authenticate users and construct legal queries. |
+| 05 | Semantic Retrieval | Retrieve relevant legal passages. |
+| 06 | LLM Generation | Generate contextual responses using Qwen 2.5 3B through Ollama. |
+| 07 | Citation Validation | Check citation IDs and format supporting evidence. |
+| 08 | Report Generation | Present legal analysis, sources and limitations. |
+| 09 | Persistent Storage | Manage saved cases and sessions using SQLite. |
+
+### 🚀 Planned Enhancements
+
+- Hybrid search using keyword and vector retrieval.
+- Document reranking for improved retrieval relevance.
+- OCR-based FIR document processing.
+- Citation support and factual consistency checks.
+
+> **Disclaimer:** NyayaAI provides informational legal assistance
+> and is not a substitute for professional legal advice.
+
 
 
 The offline ingestion pipeline extracts legal text, splits it into chunks, generates embeddings and stores a local vector index. At runtime, FastAPI authenticates the user, retrieves passages relevant to the case, sends them to Qwen through Ollama and returns a structured report. SQLite stores accounts, sessions and cases.
